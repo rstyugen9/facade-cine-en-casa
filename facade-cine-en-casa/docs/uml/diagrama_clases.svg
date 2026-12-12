@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="Arial, Helvetica, sans-serif" font-size="13">
+  <title>Diagrama de clases - Patrón Facade (cine en casa)</title>
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+    <marker id="abierta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M0,0 L10,5 L0,10" fill="none" stroke="#333" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="640" fill="#fff"/>
+  <text x="550" y="28" text-anchor="middle" font-size="18" font-weight="bold">Patrón Facade: diagrama de clases</text>
+
+  <!-- Cliente -->
+  <rect x="20" y="90" width="250" height="100" fill="#e8f0fe" stroke="#333"/>
+  <text x="145" y="110" text-anchor="middle" font-style="italic" font-size="11">«Cliente»</text>
+  <text x="145" y="128" text-anchor="middle" font-weight="bold">ClienteCine</text>
+  <line x1="20" y1="136" x2="270" y2="136" stroke="#333"/>
+  <text x="30" y="156">- cine: CineEnCasaFachada</text>
+  <text x="30" y="174">+ verPelicula(titulo) / terminarSesion()</text>
+
+  <!-- Fachada -->
+  <rect x="340" y="60" width="400" height="190" fill="#fff6dd" stroke="#333" stroke-width="2"/>
+  <text x="540" y="80" text-anchor="middle" font-style="italic" font-size="11">«Facade» (interfaz simple, solo secuencia)</text>
+  <text x="540" y="98" text-anchor="middle" font-weight="bold">CineEnCasaFachada</text>
+  <line x1="340" y1="106" x2="740" y2="106" stroke="#333"/>
+  <text x="350" y="126">- audio: SistemaAudio</text>
+  <text x="350" y="142">- video: SistemaVideo</text>
+  <text x="350" y="158">- luces: SistemaLuces</text>
+  <text x="350" y="174">- reproductor: ReproductorPelicula</text>
+  <line x1="340" y1="184" x2="740" y2="184" stroke="#333"/>
+  <text x="350" y="204">+ iniciarPelicula(titulo): ResultadoOperacion</text>
+  <text x="350" y="222">+ terminarPelicula(): ResultadoOperacion</text>
+  <text x="350" y="240" font-size="11" fill="#555">- ejecutar(pasos, descripcion, accion) / apagarTodo()</text>
+
+  <!-- Resultado -->
+  <rect x="810" y="90" width="270" height="100" fill="#e6f4ea" stroke="#333"/>
+  <text x="945" y="110" text-anchor="middle" font-style="italic" font-size="11">«record»</text>
+  <text x="945" y="128" text-anchor="middle" font-weight="bold">ResultadoOperacion</text>
+  <line x1="810" y1="136" x2="1080" y2="136" stroke="#333"/>
+  <text x="820" y="156">+ exitoso: boolean</text>
+  <text x="820" y="172">+ mensaje: String</text>
+  <text x="820" y="188">+ pasosEjecutados: List&lt;String&gt;</text>
+
+  <!-- Frontera -->
+  <line x1="20" y1="290" x2="1080" y2="290" stroke="#c0392b" stroke-width="2" stroke-dasharray="9,6"/>
+  <text x="25" y="284" font-size="12" font-weight="bold" fill="#c0392b">▲ Lo que usa el cliente</text>
+  <text x="25" y="308" font-size="12" font-weight="bold" fill="#c0392b">▼ Subsistemas: cada uno con su responsabilidad y sus reglas</text>
+
+  <!-- Subsistemas -->
+  <rect x="20" y="360" width="240" height="190" fill="#f3f3f3" stroke="#333"/>
+  <text x="140" y="380" text-anchor="middle" font-style="italic" font-size="11">«Subsistema» iluminación</text>
+  <text x="140" y="398" text-anchor="middle" font-weight="bold">SistemaLuces</text>
+  <line x1="20" y1="406" x2="260" y2="406" stroke="#333"/>
+  <text x="30" y="426">- nivel: int</text>
+  <line x1="20" y1="436" x2="260" y2="436" stroke="#333"/>
+  <text x="30" y="456">+ atenuar(porcentaje)</text>
+  <text x="30" y="472">+ restaurar()</text>
+
+  <rect x="290" y="360" width="240" height="190" fill="#f3f3f3" stroke="#333"/>
+  <text x="410" y="380" text-anchor="middle" font-style="italic" font-size="11">«Subsistema» proyector y pantalla</text>
+  <text x="410" y="398" text-anchor="middle" font-weight="bold">SistemaVideo</text>
+  <line x1="290" y1="406" x2="530" y2="406" stroke="#333"/>
+  <text x="300" y="426">- proyectorEncendido, pantallaBajada</text>
+  <text x="300" y="442">- entrada: String</text>
+  <line x1="290" y1="452" x2="530" y2="452" stroke="#333"/>
+  <text x="300" y="472">+ encenderProyector() / bajarPantalla()</text>
+  <text x="300" y="488">+ seleccionarEntrada(entrada)</text>
+  <text x="300" y="504">+ subirPantalla() / apagarProyector()</text>
+
+  <rect x="560" y="360" width="240" height="190" fill="#f3f3f3" stroke="#333"/>
+  <text x="680" y="380" text-anchor="middle" font-style="italic" font-size="11">«Subsistema» sonido</text>
+  <text x="680" y="398" text-anchor="middle" font-weight="bold">SistemaAudio</text>
+  <line x1="560" y1="406" x2="800" y2="406" stroke="#333"/>
+  <text x="570" y="426">- amplificadorEncendido: boolean</text>
+  <text x="570" y="442">- modo: String, volumen: int</text>
+  <line x1="560" y1="452" x2="800" y2="452" stroke="#333"/>
+  <text x="570" y="472">+ encenderAmplificador()</text>
+  <text x="570" y="488">+ seleccionarModo(modo)</text>
+  <text x="570" y="504">+ ajustarVolumen(volumen)</text>
+  <text x="570" y="520">+ apagarAmplificador()</text>
+
+  <rect x="830" y="360" width="250" height="190" fill="#f3f3f3" stroke="#333"/>
+  <text x="955" y="380" text-anchor="middle" font-style="italic" font-size="11">«Subsistema» reproducción</text>
+  <text x="955" y="398" text-anchor="middle" font-weight="bold">ReproductorPelicula</text>
+  <line x1="830" y1="406" x2="1080" y2="406" stroke="#333"/>
+  <text x="840" y="426">- encendido, reproduciendo</text>
+  <text x="840" y="442">- peliculaCargada: String</text>
+  <line x1="830" y1="452" x2="1080" y2="452" stroke="#333"/>
+  <text x="840" y="472">+ encender() / apagar()</text>
+  <text x="840" y="488">+ cargar(titulo)</text>
+  <text x="840" y="504">+ reproducir() / detener()</text>
+
+  <!-- Relaciones -->
+  <line x1="272" y1="140" x2="338" y2="140" stroke="#333" marker-end="url(#abierta)"/>
+  <text x="305" y="132" text-anchor="middle" font-size="11">usa</text>
+  <line x1="740" y1="140" x2="808" y2="140" stroke="#333" stroke-dasharray="6,4" marker-end="url(#flecha)"/>
+  <text x="775" y="132" text-anchor="middle" font-size="11">devuelve</text>
+  <line x1="400" y1="252" x2="140" y2="358" stroke="#333" marker-end="url(#abierta)"/>
+  <line x1="480" y1="252" x2="410" y2="358" stroke="#333" marker-end="url(#abierta)"/>
+  <line x1="600" y1="252" x2="680" y2="358" stroke="#333" marker-end="url(#abierta)"/>
+  <line x1="680" y1="252" x2="955" y2="358" stroke="#333" marker-end="url(#abierta)"/>
+  <text x="300" y="322" font-size="11" fill="#333">delega</text>
+
+  <text x="20" y="590" font-size="12" fill="#555">Los subsistemas no conocen a la fachada. El cliente no conoce los subsistemas.</text>
+  <text x="20" y="612" font-size="11">Línea continua con punta abierta = asociación (uso) · línea punteada = dependencia</text>
+</svg>
